@@ -1,0 +1,2 @@
+# build artifacts must never land here; Pages deploys come from Actions
+website-dist/
