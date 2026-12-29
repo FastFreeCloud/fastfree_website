@@ -92,6 +92,8 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/website-dist"
           cp -r build/web/. "$GITHUB_WORKSPACE/website-dist/"
           test -f "$GITHUB_WORKSPACE/website-dist/index.html"
+          # Custom domain (Pages serves https://fastfree.cloud/).
+          echo "fastfree.cloud" > "$GITHUB_WORKSPACE/website-dist/CNAME"
           ls -la "$GITHUB_WORKSPACE/website-dist"
 
       - name: Upload website artifact
