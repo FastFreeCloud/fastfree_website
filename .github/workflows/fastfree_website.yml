@@ -70,6 +70,13 @@ jobs:
           PROJECTS_BOARD_NUMBER: ${{ vars.PROJECTS_BOARD_NUMBER || '1' }}
         run: uv run python scripts/snapshot.py
 
+      # The 6 extension packages live outside src/, so stage them into
+      # src/_vendor (flat) before flet build packages src/.
+      - name: Stage extension packages into the build
+        shell: bash
+        working-directory: source/apps/fastfree_website
+        run: uv run python scripts/stage_extensions.py
+
       # Bundled build (flet build web) embeds deps at build time.
       - name: Build static website
         shell: bash
@@ -77,6 +84,7 @@ jobs:
         run: |
           uv run flet build web --yes --verbose --route-url-strategy hash
           uv run python scripts/patch_splash.py
+          uv run python scripts/verify_web_package.py
 
       # Help Center pages land in build/web/help/ before the artifact is
       # staged, so Pages serves /help/ index.html.
